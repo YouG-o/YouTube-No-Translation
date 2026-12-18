@@ -1,0 +1,355 @@
+{
+  "extensionName": {
+    "message": "YouTube No Translation",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "احتفظ بمحتوى YouTube بلغته الأصلية: العناوين والأوصاف والصوت... لا مزيد من الترجمات غير المرغوب فيها.",
+    "description": "Description of the extension"
+  },
+  "popup_createdBy": {
+    "message": "من إنشاء YouGo",
+    "description": "Footer credit text - You can also add your name here 'Created by YouGo - Translated by [YourName]'"
+  },
+  "popup_originalTitles": {
+    "message": "العناوين الأصلية",
+    "description": "Title for original titles feature"
+  },
+  "popup_originalTitles_tooltip": {
+    "message": "عرض العناوين الأصلية: عنوان الفيديو الرئيسي وعناوين التصفح والإشعارات والقنوات (في صفحة الفيديو الرئيسية).",
+    "description": "Tooltip for original titles feature"
+  },
+  "popup_audioTracks": {
+    "message": "المسارات الصوتية",
+    "description": "Title for audio tracks feature"
+  },
+  "popup_audioTracks_tooltip": {
+    "message": "التبديل إلى المسار الصوتي المفضّل. للأسف، هذه الميزة غير متاحة حاليًا في نسخة YouTube للجوال (m.youtube.com).",
+    "description": "Tooltip for audio tracks feature"
+  },
+  "popup_audioTracks_desktopOnly": {
+    "message": "لسطح المكتب فقط",
+    "description": "Badge text for desktop-only features"
+  },
+  "popup_audioTracks_desktopOnly_title": {
+    "message": "هذه الميزة متاحة فقط في متصفحات سطح المكتب",
+    "description": "Title attribute for desktop-only badge"
+  },
+  "popup_originalDescriptions": {
+    "message": "الأوصاف الأصلية",
+    "description": "Title for original descriptions feature"
+  },
+  "popup_originalDescriptions_tooltip": {
+    "message": "استبدال الوصف المترجَم بالوصف الأصلي.",
+    "description": "Tooltip for original descriptions feature"
+  },
+  "popup_originalThumbnails": {
+    "message": "الصور المصغّرة الأصلية",
+    "description": "Title for original thumbnails feature"
+  },
+  "popup_originalThumbnails_tooltip": {
+    "message": "استبدال الصور المصغّرة المترجَمة بالأصلية أثناء تصفح الفيديوهات.",
+    "description": "Tooltip for original thumbnails feature"
+  },
+  "popup_subtitles": {
+    "message": "الترجمة النصية",
+    "description": "Title for subtitles feature"
+  },
+  "popup_subtitles_tooltip": {
+    "message": "عرض الترجمة النصية بلغتك المفضّلة (إن توفرت). وإلا فستُعطَّل الترجمة النصية. يتم تجاهل الترجمة النصية المُنشأة تلقائيًا.",
+    "description": "Tooltip for subtitles feature"
+  },
+  "popup_subtitles_asrToggle": {
+    "message": "تفعيل الترجمة النصية المُنشأة تلقائيًا",
+    "description": "Title for ASR subtitles toggle"
+  },
+  "popup_subtitles_asrToggle_tooltip": {
+    "message": "عند التفعيل، إذا لم تتوفر ترجمة نصية يدوية بلغتك المفضّلة، فستُستخدم الترجمة النصية المُنشأة تلقائيًا (ASR) بدلًا منها، مع ترجمتها عند الحاجة.",
+    "description": "Tooltip for ASR subtitles toggle"
+  },
+  "popup_extraSettings": {
+    "message": "إعدادات إضافية",
+    "description": "Title for extra settings section"
+  },
+  "popup_extraSettings_youtubeDataApi": {
+    "message": "YouTube Data API v3 (يتطلب مفتاح API)",
+    "description": "Title for YouTube Data API setting"
+  },
+  "popup_extraSettings_youtubeDataApi_tooltip": {
+    "message": "استخدام YouTube Data API v3 للحصول على اسم القناة ووصفها الأصليين، وكبديل إذا فشلت الطرق الأخرى. موثوقة جدًا لكنها تتطلب مفتاح API خاصًا بك. يُخزَّن مفتاحك محليًا، ولا يمكن لأحد غيرك الوصول إليه.",
+    "description": "Tooltip for YouTube Data API setting"
+  },
+  "popup_extraSettings_youtubeDataApi_placeholder": {
+    "message": "أدخل مفتاح API الخاص بك...",
+    "description": "Placeholder for API key input"
+  },
+  "popup_extraSettings_youtubeDataApi_link": {
+    "message": "احصل على مفتاح API مجاني من هنا",
+    "description": "Link text for getting API key"
+  },
+  "popup_extraSettings_devLog": {
+    "message": "سجل المطوّر"
+  },
+  "popup_extraSettings_devLog_tooltip": {
+    "message": "تفعيل سجلات وحدة التحكم لتصحيح الأخطاء.",
+    "description": "Tooltip for dev log setting"
+  },
+  "popup_clearCache": {
+    "message": "مسح ذاكرة التخزين المؤقت",
+    "description": "Button text for clearing cache"
+  },
+  "popup_clearCache_title": {
+    "message": "مسح العناوين والأوصاف المخزّنة مؤقتًا",
+    "description": "Title attribute for clear cache button"
+  },
+  "popup_clearCache_clearing": {
+    "message": "جارٍ المسح...",
+    "description": "Button text while clearing cache"
+  },
+  "popup_clearCache_clearedTabs": {
+    "message": "تم المسح! ($TABS$ علامات تبويب)",
+    "description": "Button text after cache cleared with tab count",
+    "placeholders": {
+      "tabs": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popup_clearCache_cacheCleared": {
+    "message": "تم مسح ذاكرة التخزين المؤقت!",
+    "description": "Button text after cache cleared (fallback)"
+  },
+  "popup_clearCache_error": {
+    "message": "خطأ",
+    "description": "Button text on error"
+  },
+  "popup_reportIssue": {
+    "message": "الإبلاغ عن مشكلة",
+    "description": "Link text for reporting issues"
+  },
+  "popup_kofi_alt": {
+    "message": "ادعمني على Ko-fi",
+    "description": "Alt text for Ko-fi image"
+  },
+  "popup_kofi_title": {
+    "message": "ادعمني على Ko-fi",
+    "description": "Title attribute for Ko-fi link"
+  },
+  "settings_audioTracks": {
+    "message": "المسارات الصوتية",
+    "description": "Title for audio tracks in settings page"
+  },
+  "settings_audioTracks_tooltip": {
+    "message": "التبديل دائمًا إلى المسار الصوتي المفضّل. للأسف، هذه الميزة غير متاحة حاليًا في نسخة YouTube للجوال (m.youtube.com).",
+    "description": "Tooltip for audio tracks in settings page"
+  },
+  "settings_originalDescriptions_tooltip": {
+    "message": "إذا كان الوصف مترجَمًا، فسيُستبدل بالوصف الأصلي.",
+    "description": "Tooltip for descriptions in settings page"
+  },
+  "settings_subtitles_tooltip": {
+    "message": "عرض الترجمة النصية بلغتك المفضّلة إن توفرت. وإلا فستُعطَّل الترجمة النصية. يتم تجاهل الترجمة النصية المُنشأة تلقائيًا افتراضيًا.",
+    "description": "Tooltip for subtitles in settings page"
+  },
+  "settings_extraSettings_youtubeDataApi": {
+    "message": "YouTube Data API v3",
+    "description": "Title for YouTube Data API in settings (no 'API KEY NEEDED')"
+  },
+  "settings_cacheManagement": {
+    "message": "إدارة ذاكرة التخزين المؤقت",
+    "description": "Title for cache management section"
+  },
+  "settings_cacheManagement_tooltip": {
+    "message": "مسح العناوين والأوصاف المخزّنة مؤقتًا. استخدم هذا إذا كنت ترى محتوى غير صحيح أو تريد البدء من جديد.",
+    "description": "Tooltip for cache management"
+  },
+  "settings_welcome_title": {
+    "message": "مرحبًا بك في",
+    "description": "Welcome page title prefix"
+  },
+  "settings_welcome_titleComplete": {
+    "message": "مرحبًا بك في $EXTENSION_NAME$",
+    "description": "Complete welcome page title with extension name",
+    "placeholders": {
+      "extension_name": {
+        "content": "$1",
+        "example": "YouTube No Translation"
+      }
+    }
+  },
+  "settings_welcome_message": {
+    "message": "شكرًا لتثبيت YouTube No Translation! يمكنك هنا ضبط طريقة عمل الإضافة.",
+    "description": "Welcome page message"
+  },
+  "settings_welcome_reloadNotice_important": {
+    "message": "مهم:",
+    "description": "Important label in reload notice"
+  },
+  "settings_welcome_reloadNotice_text": {
+    "message": "لكي تعمل الإضافة في علامات تبويب YouTube التي كانت مفتوحة قبل التثبيت، يجب إعادة تحميل تلك العلامات.",
+    "description": "Reload notice text"
+  },
+  "settings_welcome_reloadButton": {
+    "message": "إعادة تحميل جميع علامات تبويب YouTube النشطة",
+    "description": "Button text to reload YouTube tabs"
+  },
+  "settings_welcome_reloadButton_done": {
+    "message": "تمت إعادة تحميل $COUNT$ من علامات التبويب النشطة!",
+    "description": "Button text after reload",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settings_welcome_reloadButton_error": {
+    "message": "خطأ في إعادة تحميل علامات التبويب",
+    "description": "Button text on reload error"
+  },
+  "settings_footer_support": {
+    "message": "هذه الإضافة مشروع فردي صُنع بشغف. دعمك يساعدني على مواصلة تحسينها، شكرًا لك! 💛",
+    "description": "Footer support message in settings page"
+  },
+  "language_original": {
+    "message": "الأصلية",
+    "description": "Language option: Original"
+  },
+  "language_disabled": {
+    "message": "معطّلة دائمًا",
+    "description": "Language option: Always Disabled"
+  },
+  "language_en": {
+    "message": "الإنجليزية",
+    "description": "Language name: English"
+  },
+  "language_fr": {
+    "message": "الفرنسية",
+    "description": "Language name: French"
+  },
+  "language_es": {
+    "message": "الإسبانية",
+    "description": "Language name: Spanish"
+  },
+  "language_ar": {
+    "message": "العربية",
+    "description": "Language name: Arabic"
+  },
+  "language_zh": {
+    "message": "الصينية",
+    "description": "Language name: Chinese"
+  },
+  "language_nl": {
+    "message": "الهولندية",
+    "description": "Language name: Dutch"
+  },
+  "language_de": {
+    "message": "الألمانية",
+    "description": "Language name: German"
+  },
+  "language_he": {
+    "message": "العبرية",
+    "description": "Language name: Hebrew"
+  },
+  "language_hi": {
+    "message": "الهندية",
+    "description": "Language name: Hindi"
+  },
+  "language_id": {
+    "message": "الإندونيسية",
+    "description": "Language name: Indonesian"
+  },
+  "language_it": {
+    "message": "الإيطالية",
+    "description": "Language name: Italian"
+  },
+  "language_ja": {
+    "message": "اليابانية",
+    "description": "Language name: Japanese"
+  },
+  "language_ko": {
+    "message": "الكورية",
+    "description": "Language name: Korean"
+  },
+  "language_pl": {
+    "message": "البولندية",
+    "description": "Language name: Polish"
+  },
+  "language_pt": {
+    "message": "البرتغالية",
+    "description": "Language name: Portuguese"
+  },
+  "language_ru": {
+    "message": "الروسية",
+    "description": "Language name: Russian"
+  },
+  "language_th": {
+    "message": "التايلاندية",
+    "description": "Language name: Thai"
+  },
+  "language_tr": {
+    "message": "التركية",
+    "description": "Language name: Turkish"
+  },
+  "language_uk": {
+    "message": "الأوكرانية",
+    "description": "Language name: Ukrainian"
+  },
+  "language_vi": {
+    "message": "الفيتنامية",
+    "description": "Language name: Vietnamese"
+  },
+  "toast_title": {
+    "message": "شكرًا لاستخدامك YouTube No Translation!",
+    "description": "Toast title"
+  },
+  "toast_message": {
+    "message": "أطوّر هذا المشروع وأحافظ عليه في وقتي الخاص. إذا أردت دعم التحديثات القادمة، يمكنك ذلك عبر Ko-fi، فمساعدتك تُحدث فرقًا حقيقيًا. 💌",
+    "description": "Toast message"
+  },
+  "toast_kofi_alt": {
+    "message": "ادعمني على Ko-fi",
+    "description": "Alt text for Ko-fi button image"
+  },
+  "toast_kofi_title": {
+    "message": "ادعمني على Ko-fi",
+    "description": "Title attribute for Ko-fi button"
+  },
+  "toast_remindButton": {
+    "message": "ذكّرني الشهر القادم",
+    "description": "Remind button text"
+  },
+  "toast_remindButton_title": {
+    "message": "ستصلك رسالة تذكير أخرى الشهر القادم",
+    "description": "Title attribute for remind button"
+  },
+  "toast_dismissButton": {
+    "message": "لا، شكرًا",
+    "description": "Dismiss button text"
+  },
+  "toast_dismissButton_title": {
+    "message": "لن ترى هذه الرسالة مرة أخرى",
+    "description": "Title attribute for dismiss button"
+  },
+  "toast_review_prefix": {
+    "message": "لا تستطيع تقديم دعم مالي؟ يمكنك دعمي بترك تقييم من 5 نجوم على ",
+    "description": "Review link text prefix"
+  },
+  "toast_review_suffix": {
+    "message": "!",
+    "description": "Review link text suffix (exclamation mark)"
+  },
+  "toast_storeName_firefox": {
+    "message": "Mozilla Add-ons",
+    "description": "Firefox store name"
+  },
+  "toast_storeName_edge": {
+    "message": "Microsoft Store",
+    "description": "Edge store name"
+  },
+  "toast_storeName_chrome": {
+    "message": "Chrome Web Store",
+    "description": "Chrome store name"
+  }
+}
