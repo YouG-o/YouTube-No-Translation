@@ -379,6 +379,7 @@ const OBSERVERS_DEBOUNCE_MS = 100;
 let pageVideosDebounceTimer: number | null = null;
 let recommendedDebounceTimer: number | null = null;
 let searchDebounceTimer: number | null = null;
+let searchRetryTimer: number | null = null;
 let playlistDebounceTimer: number | null = null;
 
 async function pageVideosObserver() {
@@ -548,6 +549,31 @@ function searchResultsObserver() {
             refreshBrowsingVideos();
             refreshShortsAlternativeFormat();
         });
+
+        const titleSelector = '#video-title, h3[title] > a > span[class][role="text"], .shortsLockupViewModelHostEndpoint';
+        const containsTitle = (node: Node): boolean => node instanceof Element &&
+            (node.matches(titleSelector) || node.querySelector(titleSelector) !== null);
+
+        const isTitleMutation = (mutation: MutationRecord): boolean => {
+            const target = mutation.target instanceof Element
+                ? mutation.target
+                : mutation.target.parentElement;
+            if (!target) return false;
+
+            if (mutation.type === 'attributes') {
+                if (mutation.attributeName === 'href') {
+                    return target.matches('a') && containsTitle(target);
+                }
+                return target.matches('h3') && containsTitle(target);
+            }
+
+            // Include the title itself, nested text, and text directly inside its heading.
+            if (target.closest(titleSelector) || (target.matches('h3') && containsTitle(target))) {
+                return true;
+            }
+
+            return mutation.type === 'childList' && Array.from(mutation.addedNodes).some(containsTitle);
+        };
         
         searchObserver = new MutationObserver((mutations) => {
             if (isMobileSite()) {
@@ -577,37 +603,35 @@ function searchResultsObserver() {
                     }, OBSERVERS_DEBOUNCE_MS);
                 }
             } else {
-                // Desktop: original logic (check for #video-title elements)
-                for (const mutation of mutations) {
-                    if (mutation.type === 'childList' && 
-                        mutation.addedNodes.length > 0 && 
-                        mutation.target instanceof HTMLElement) {
-                        const titles = mutation.target.querySelectorAll('#video-title');
-                        if (titles.length > 0) {
-                            if (searchDebounceTimer !== null) {
-                                clearTimeout(searchDebounceTimer);
-                            }
-                            searchDebounceTimer = window.setTimeout(() => {
-                                browsingTitlesLog(`${pageName} page mutation debounced`);
-                                refreshShortsAlternativeFormat();
-                                refreshBrowsingVideos().then(() => {
-                                    setTimeout(() => {
-                                        refreshBrowsingVideos();
-                                        refreshShortsAlternativeFormat();
-                                    }, 2000);
-                                });
-                                searchDebounceTimer = null;
-                            }, OBSERVERS_DEBOUNCE_MS);
-                            break;
-                        }
+                if (searchDebounceTimer !== null || !mutations.some(isTitleMutation)) return;
+
+                // Keep the first deadline so continuous mutations cannot postpone processing.
+                searchDebounceTimer = window.setTimeout(() => {
+                    searchDebounceTimer = null;
+                    browsingTitlesLog(`${pageName} title mutation detected`);
+                    refreshShortsAlternativeFormat();
+                    refreshBrowsingVideos();
+
+                    // Keep one bounded backup pass for late content and in-flight requests.
+                    if (searchRetryTimer === null) {
+                        searchRetryTimer = window.setTimeout(() => {
+                            searchRetryTimer = null;
+                            refreshBrowsingVideos();
+                            refreshShortsAlternativeFormat();
+                        }, 2000);
                     }
-                }
+                }, OBSERVERS_DEBOUNCE_MS);
             }
         });
 
         searchObserver.observe(contents, {
             childList: true,
-            subtree: true
+            subtree: true,
+            ...(isMobileSite() ? {} : {
+                characterData: true,
+                attributes: true,
+                attributeFilter: ['href', 'title']
+            })
         });
     });
 };
@@ -714,6 +738,10 @@ function cleanupSearchResultsVideosObserver() {
     if (searchDebounceTimer !== null) {
         clearTimeout(searchDebounceTimer);
         searchDebounceTimer = null;
+    }
+    if (searchRetryTimer !== null) {
+        clearTimeout(searchRetryTimer);
+        searchRetryTimer = null;
     }
 }
 

@@ -9,3 +9,5 @@
       - Polish translation
   - **[Felipe](https://github.com/felipdsa21)**: Portuguese translation.
   - **[mooons](https://github.com/mooons)**: Fixed original-language auto-generated subtitles selection with dubbed audio.
+  - **[A-AL-ANAZI](https://github.com/A-AL-ANAZI)**: Arabic (MSA) translation.
+  - **[Goldloli](https://github.com/Goldloli)**: Simplified Chinese translation.

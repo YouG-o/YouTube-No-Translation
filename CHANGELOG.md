@@ -8,8 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Simplified Chinese (zh_CN) language translation.
-- Arabic (ar) language translation.
+- Simplified Chinese (zh_CN) language translation. (Thanks to [Goldloli](https://github.com/Goldloli))
+- Modern Standard Arabic (MSA, ar) language translation. (Thanks to [A-AL-ANAZI](https://github.com/A-AL-ANAZI))
+
+### Fixed
+- Improved detection of search result title updates during scrolling, including newer title layouts and delayed text or link changes, while preventing continuous mutations from indefinitely delaying processing and coalescing backup refreshes.
 
 ## [2.26.2] - 2026-11-13
 
