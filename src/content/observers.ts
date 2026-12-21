@@ -377,6 +377,7 @@ let playlistObserver: MutationObserver | null = null;
 const OBSERVERS_DEBOUNCE_MS = 100;
 
 let pageVideosDebounceTimer: number | null = null;
+let pageVideosRetryTimer: number | null = null;
 let recommendedDebounceTimer: number | null = null;
 let searchDebounceTimer: number | null = null;
 let searchRetryTimer: number | null = null;
@@ -441,21 +442,24 @@ async function pageVideosObserver() {
     }
 }
 
-// New debounced handler for grid mutations
+// Group grid mutations without postponing the first scheduled refresh.
 function handleGridMutationDebounced(pageName: string) {
-    if (pageVideosDebounceTimer !== null) {
-        clearTimeout(pageVideosDebounceTimer);
-    }
+    if (pageVideosDebounceTimer !== null) return;
+
     pageVideosDebounceTimer = window.setTimeout(() => {
+        pageVideosDebounceTimer = null;
         coreLog(`${pageName} page mutation detected.`);
         refreshShortsAlternativeFormat();
-        refreshBrowsingVideos().then(() => {
-            setTimeout(() => {
+        refreshBrowsingVideos();
+
+        // Keep only one backup pass pending for content that loads later.
+        if (pageVideosRetryTimer === null) {
+            pageVideosRetryTimer = window.setTimeout(() => {
+                pageVideosRetryTimer = null;
                 refreshBrowsingVideos();
                 refreshShortsAlternativeFormat();
             }, 1000);
-        });
-        pageVideosDebounceTimer = null;
+        }
     }, OBSERVERS_DEBOUNCE_MS);
 }
 
@@ -718,6 +722,10 @@ function cleanupPageVideosObserver() {
     if (pageVideosDebounceTimer !== null) {
         clearTimeout(pageVideosDebounceTimer);
         pageVideosDebounceTimer = null;
+    }
+    if (pageVideosRetryTimer !== null) {
+        clearTimeout(pageVideosRetryTimer);
+        pageVideosRetryTimer = null;
     }
 }
 
