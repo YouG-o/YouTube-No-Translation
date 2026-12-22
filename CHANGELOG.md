@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.26.3] - 2026-12-22
+
 ### Added
 - Simplified Chinese (zh_CN) language translation. (Thanks to [Goldloli](https://github.com/Goldloli))
 - Modern Standard Arabic (MSA, ar) language translation. (Thanks to [A-AL-ANAZI](https://github.com/A-AL-ANAZI))
@@ -727,7 +729,8 @@ optimize waitForElement to reduce DOM queries (checking addedNodes only)
 
 *Note: This changelog was introduced in version 2.2.30. For earlier version history, please refer to the [GitHub releases](https://github.com/YouG-o/YouTube_No_Translation/releases).*
 
-[Unreleased]: https://github.com/YouG-o/YouTube_No_Translation/compare/v2.26.2...HEAD
+[Unreleased]: https://github.com/YouG-o/YouTube_No_Translation/compare/v2.26.3...HEAD
+[2.26.3]: https://github.com/YouG-o/YouTube_No_Translation/compare/v2.26.2...v2.26.3
 [2.26.2]: https://github.com/YouG-o/YouTube_No_Translation/compare/v2.26.2...v2.26.2
 [2.26.2]: https://github.com/YouG-o/YouTube_No_Translation/compare/v2.26.1...v2.26.2
 [2.26.1]: https://github.com/YouG-o/YouTube_No_Translation/compare/v2.26.0...v2.26.1
